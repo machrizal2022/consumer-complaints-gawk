@@ -2,44 +2,48 @@
 
 [Read the HTML report](https://machrizal2022.github.io/consumer-complaints-gawk/)
 
-I built a command line project to turn a large complaint export into a short quality and triage report. The script checks identifiers and dates, groups related products, and uses regular expressions to flag narratives for review. It reads the file once and outputs aggregate counts without printing individual complaint text.
+I used GNU awk and regular expressions to inspect a CSV export of consumer complaints. I checked the dates and IDs first, then used the filtered file to compare product categories and search the narratives. The scripts contain the original shell commands.
 
-## Try it with the included sample
+## What I found
 
-Use GNU awk **5.3 or newer** for standard CSV parsing. The small example is synthetic and covers quoted commas, escaped quotes, a multiline narrative, invalid IDs and an invalid leap date. It does not require a data download.
+The records I included in the date check ran from **1 December 2011 at 00:54** to **7 January 2020 at 22:22**. The ID check found **285,336 invalid IDs**. After filtering, the analysis reported **12 product categories**. The first and last dated matches for the literal phrase **Student loan** fell on 28 March 2015 and 5 December 2019.
+
+The narrative searches matched **14,614 complaints with possible credit card fraud language** and **128,676 complaints about long waits**. These figures count text matches. The wait rule included exact durations as well as phrases such as “still waiting”.
+
+## Run the commands
+
+Use an interactive Bash terminal with GNU awk and the standard utilities `sort`, `uniq`, `tee` and `head`. Clone the repository first.
 
 ```bash
 git clone https://github.com/machrizal2022/consumer-complaints-gawk.git
 cd consumer-complaints-gawk
-gawk --csv -f src/complaints.awk samples/complaints.csv
-bash tests/check.sh
 ```
 
-The example reads **12 records**, finds **2 invalid IDs**, and flags **1 possible credit card fraud mention** and **3 wait mentions with a stated duration**. The test compares the full report with [the expected output](tests/expected-summary.txt).
+Download `complaints.csv` and save it in the repository folder as `consumer_complaints.csv` to match the original commands. [Example data on Google Drive](https://drive.google.com/file/d/17tvZ9bWTiLRbiMbVJiGs1rysMLs3rEVD/view?usp=drive_link)
 
-## Use the example dataset
+### Check and filter the CSV
 
-Download [complaints.csv from Google Drive](https://drive.google.com/file/d/17tvZ9bWTiLRbiMbVJiGs1rysMLs3rEVD/view?usp=drive_link) and save it as `complaints.csv` in the project folder. The export used for this project keeps each record on one line and contains some literal quotation marks in unquoted descriptions. Use legacy mode for this specific export.
+Check the date range and count invalid IDs. The filter keeps records with seven digit IDs and removes the time from the date column. The preview shows the header and first two filtered records.
 
 ```bash
-gawk -v input_format=legacy -f src/complaints.awk complaints.csv
+bash scripts/01-date-range.sh
+bash scripts/02-count-invalid-ids.sh
+bash scripts/03-filter-complaints.sh
+bash scripts/04-preview-filtered-file.sh
 ```
 
-Use `--csv` for standard CSV files with quoted fields or embedded newlines. Legacy mode reads one physical line per record and skips rows with an unexpected field count. The full export stays outside Git.
+### Search the filtered records
 
-## What the report checks
+The remaining commands use `filtered_complaints.csv`. They find the first and last student loan mentions, group the products, and count complaints that match the fraud or wait rules.
 
-| Check | Rule |
-| --- | --- |
-| Complaint IDs | Count records where the trimmed ID is exactly seven digits. Report invalid IDs and rows with unexpected field counts separately. |
-| Date coverage | Validate calendar dates in `DD/MM/YYYY` or `YYYY-MM-DD` form, with optional hours and minutes. Show the first and last date among records with a nonempty ID other than `NA`. Dates without times display as midnight. |
-| Product ranking | Merge obvious label variants, keep missing products as `Unknown`, and show the five largest groups among valid IDs. |
-| Student loans | Count narratives that mention the term and report the first and last valid dates for those matches. |
-| Possible card fraud | Look for card context and terms such as unauthorized, stolen or fraudulent. Exclude explicit phrases such as “no fraud”. |
-| Reported waits | Look for a wait or delay phrase near a duration. Count the unit in the first recognized duration for each matching complaint. |
+```bash
+bash scripts/05-student-loan-dates.sh
+bash scripts/06-product-categories.sh
+bash scripts/07-top-five-products.sh
+bash scripts/08-credit-card-fraud.sh
+bash scripts/09-long-waits.sh
+```
 
-The narrative rules identify text worth reviewing. The counts depend on the wording people use and on the regular expressions. They cannot confirm that fraud occurred or measure service performance by themselves.
+The student loan search displays the matching records in your own terminal. The product category script uses `/dev/tty` to display the category names as it counts them.
 
-The required headers are `Complaint_ID`, `Date_received`, `Product` and `Consumer_complaint_narrative`. Extra columns are allowed, and the column order is flexible.
-
-[GNU awk documentation for CSV input](https://www.gnu.org/software/gawk/manual/gawk.html#Comma-Separated-Fields)
+[See the workflow and results in the HTML report](https://machrizal2022.github.io/consumer-complaints-gawk/#workflow)

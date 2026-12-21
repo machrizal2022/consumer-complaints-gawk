@@ -1,5 +1,4 @@
 *.csv
-!/samples/complaints.csv
 *.pdf
 .local/
 output/
