@@ -11,14 +11,41 @@
 @media(max-width:850px){.hero .wrap{grid-template-columns:1fr;gap:26px}.terminal{max-width:520px}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.wrap{width:calc(100% - 30px)}.hero .wrap{padding:33px 0}.hero .lead{font-size:1rem}.row{grid-template-columns:1fr}.nav .wrap{gap:5px 16px}section{padding:27px 0;scroll-margin-top:90px}.card{padding:14px 15px}.flow{gap:8px}.flow li{padding:9px}.bar-list li{grid-template-columns:minmax(100px,1.3fr) minmax(52px,1fr) 4ch}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.nav{display:none}.wrap{width:100%}.hero .wrap{padding:15px 0}.card,.terminal,.flow li{break-inside:avoid}}
   .steps{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;margin:0;padding-left:1.8rem}
   .steps>li::marker{font-size:1.1rem;font-weight:750;color:#0b6555}
-  .steps h3{margin:0 0 7px}.steps .card{min-width:0}.copy-cmd{white-space:pre-wrap;overflow-wrap:anywhere}.script{font-size:.88rem;margin-top:8px}
+  .steps h3{margin:0 0 7px}.copy-cmd{white-space:pre-wrap;overflow-wrap:anywhere}
   .steps p{max-width:82ch;margin-bottom:9px}
-  .dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 0}
-  .dates>div{background:#edf4ef;border-radius:7px;padding:9px 12px}
-  .dates dt{font-size:.86rem;color:#3c5b53}.dates dd{margin:0;font-size:1.06rem;font-weight:680}
-  .ranks{max-width:68ch;margin:12px 0 1px;padding-left:1.4rem}.ranks li{padding:3px 0 3px 6px}
-  .card .result{color:#154d42;font-weight:680}
-  @media(max-width:600px){.dates{grid-template-columns:1fr}.steps{padding-left:1.3rem}}
+  .example{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(255px,1fr);gap:16px;margin-top:16px;align-items:start}
+  .example+.example{padding-top:20px;border-top:1px solid #dce5df;margin-top:20px}
+  .command{min-width:0;background:#102730;color:#eff9f7;border-radius:8px;overflow:hidden}
+  .command header{background:#1d3b45;padding:9px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .command h4,.answer h4{font-size:.92rem;line-height:1.35;margin:0;font-weight:650}
+  .command h4{margin-right:auto;color:#c2ece0}
+  .command a,.command button{font:600 .82rem/1.5 system-ui,sans-serif;color:#fff}
+  .command button{border:1px solid #799e9f;border-radius:5px;padding:4px 10px;background:transparent;cursor:pointer}
+  .command button:hover{background:#31555d}
+  .command :focus-visible{outline:2px solid #99e6d0;outline-offset:2px}
+  .command pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:15px;font: .875rem/1.58 Consolas,monospace;overflow:auto;max-height:28rem;scrollbar-color:#7eaea6 #102730}
+  .command pre:focus-visible{outline-offset:-3px}
+  .command pre.full{max-height:none}
+  .command pre code{font:inherit}
+  .command .expand{width:100%;border-radius:0;border:0;border-top:1px solid #385861;color:#c2ece0;padding:9px}
+  .command .expand:focus-visible{outline-offset:-3px}
+  .answer{min-width:0;background:#edf5f0;border-top:3px solid #31836e;border-radius:6px;padding:15px 16px;overflow-wrap:anywhere;font-size:.93rem;font-variant-numeric:tabular-nums}
+  .answer h4{color:#346458;font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:10px}
+  .answer strong{display:block;font-size:1.9rem;color:#154d42;line-height:1.15;margin-bottom:4px}
+  .answer dl{margin:0}.answer dt{color:#38554e;font-size:.88rem}.answer dd{margin:0;font-weight:650}
+  .answer dd+dt{margin-top:10px}
+  .answer table{width:100%;border-collapse:collapse;font-size:.87rem;line-height:1.45}
+  .answer th,.answer td{text-align:left;padding:7px 0;vertical-align:top}
+  .answer tr+tr,.answer tbody{border-top:1px solid #cbded5}
+  .answer td:last-child,.answer th:last-child{text-align:right;padding-left:10px}
+  .answer ul{font-size:.86rem;line-height:1.45;padding:0 0 0 17px;margin:12px 0 0}
+  .answer li+li{margin-top:4px}
+  .answer code{font-size:.9rem}.steps .answer p:last-child{margin:0}
+  .steps p code{overflow-wrap:anywhere}
+  @media(max-width:920px){.example{grid-template-columns:minmax(0,1fr);gap:10px}.answer{grid-row:1}.command pre{max-height:23rem}}
+  @media(max-width:600px){.command pre{padding:12px;font-size:.81rem}.command header{padding:10px 12px;gap:8px 15px}.command h4{width:100%}.answer{padding:12px}.steps>li::marker{font-size:.96rem}}
+  @media print{.command button,.command a{display:none}.command pre{max-height:none;overflow:visible}.command,.command h4{background:#fff;color:#111}.command header{background:#eee}.steps .card{break-inside:auto}.example{display:block}.answer{break-inside:avoid}}
+  @media(max-width:600px){.steps{padding-left:1.3rem}}
   </style>
 </head>
 <body>
@@ -45,32 +72,248 @@ Long wait mentions        128,676</pre>
   <section id="workflow">
     <div class="section-head">
       <h2>How I worked through the file</h2>
-      <p>GNU awk’s <code>FPAT</code> pattern kept quoted commas inside their fields. I could then validate IDs and dates before running the narrative searches on the filtered file.</p>
+      <p>GNU awk’s <code>FPAT</code> pattern kept quoted commas inside their fields. I checked the dates and IDs first, then used the filtered file for the remaining searches. Each command appears with the results from my original run.</p>
     </div>
     <ol class="steps">
       <li><article class="card">
         <h3>Find the date range</h3>
-        <p>I skipped the header and records with <code>NA</code> in the ID field. I read each date in day, month and year order, kept the time when present, and made a year first key for sorting. A final awk step printed the first and last sorted records.</p>
-        <dl class="dates"><div><dt>Earliest</dt><dd><time datetime="2011-12-01T00:54">1 December 2011 at 00:54</time></dd></div><div><dt>Latest</dt><dd><time datetime="2020-01-07T22:22">7 January 2020 at 22:22</time></dd></div></dl><p class="script"><a href="https://github.com/machrizal2022/consumer-complaints-gawk/blob/main/scripts/01-date-range.sh">Open the date range command</a></p>
+        <p>I skipped the header and records with <code>NA</code> in the ID field. I put the year first in a separate sort key and used midnight wherever the time was missing. Once the rows were in chronological order, I printed the first and last timestamps.</p>
+        <div class="example">
+          <div class="command">
+            <header>
+              <h4 id="command-1-title">Date range</h4>
+              <a href="https://github.com/machrizal2022/consumer-complaints-gawk/blob/main/scripts/01-date-range.sh" aria-label="Source for Date range">Source</a>
+              <button type="button" class="copy" aria-controls="command-1" aria-live="polite" hidden>Copy</button>
+            </header>
+            <pre id="command-1" aria-labelledby="command-1-title" tabindex="0"><code>gawk 'BEGIN{
+  FPAT = "([^,]*)|(\"([^\"]|\"\")*\")"
+}
+NR&gt;1 &amp;&amp; $1!="NA"{
+  d = $2
+    if (match(d,/^([0-9]{2})\/([0-9]{2})\/([0-9]{4})([[:space:]]+[0-9]{2}:[0-9]{2})?$/,m)) {
+    dd=m[1]; mm=m[2]; yy=m[3]; tm=m[4]
+    if (tm=="") tm=" 00:00"
+    key = yy mm dd substr(tm,2)
+    print key "\t" dd "/" mm "/" yy tm
+  }
+}' consumer_complaints.csv |
+sort |
+awk 'NR==1{print "Earliest:", $2, $3} {last=$2" "$3} END{print "Latest:", last}'
+</code></pre>
+            <button type="button" class="expand" aria-controls="command-1" aria-expanded="false" hidden>Show full command</button>
+          </div>
+          <div class="answer">
+            <h4>Dates received</h4>
+            <dl><dt>Earliest</dt><dd><time datetime="2011-12-01T00:54">1 December 2011 at 00:54</time></dd><dt>Latest</dt><dd><time datetime="2020-01-07T22:22">7 January 2020 at 22:22</time></dd></dl>
+          </div>
+        </div>
       </article></li>
       <li><article class="card">
         <h3>Validate complaint IDs</h3>
         <p>I removed surrounding quotes and spaces, then checked each ID against <code>^[0-9]{7}$</code>. Blank IDs, <code>NA</code>, letters and values with the wrong number of digits all failed that check.</p>
-        <p class="result">285,336 rows had an invalid complaint ID.</p><p class="script"><a href="https://github.com/machrizal2022/consumer-complaints-gawk/blob/main/scripts/02-count-invalid-ids.sh">Open the ID validation command</a></p>
+        <div class="example">
+          <div class="command">
+            <header>
+              <h4 id="command-2-title">Count invalid IDs</h4>
+              <a href="https://github.com/machrizal2022/consumer-complaints-gawk/blob/main/scripts/02-count-invalid-ids.sh" aria-label="Source for Count invalid IDs">Source</a>
+              <button type="button" class="copy" aria-controls="command-2" aria-live="polite" hidden>Copy</button>
+            </header>
+            <pre id="command-2" aria-labelledby="command-2-title" tabindex="0"><code>gawk 'BEGIN{
+  FPAT="([^,]*)|(\"([^\"]|\"\")*\")"
+}
+NR&gt;1{
+  id=$1
+  gsub(/^"|"$/,"",id); gsub(/^[[:space:]]+|[[:space:]]+$/,"",id)
+  low=tolower(id)
+ if (id=="" || low=="na" || id !~ /^[0-9]{7}$/) c++
+}
+END{print c+0}' consumer_complaints.csv
+</code></pre>
+            <button type="button" class="expand" aria-controls="command-2" aria-expanded="false" hidden>Show full command</button>
+          </div>
+          <div class="answer">
+            <h4>Invalid complaint IDs</h4>
+            <p><strong>285,336</strong> rows had an ID that failed this check.</p>
+          </div>
+        </div>
       </article></li>
       <li><article class="card">
         <h3>Create the filtered CSV</h3>
-        <p>I kept records with valid IDs, removed the time portion of <code>Date_received</code> and wrote the result to <code>filtered_complaints.csv</code>. I used <code>head -n 3</code> to check the header and first two records before continuing.</p><p class="script"><a href="https://github.com/machrizal2022/consumer-complaints-gawk/blob/main/scripts/03-filter-complaints.sh">Open the filtering command</a> · <a href="https://github.com/machrizal2022/consumer-complaints-gawk/blob/main/scripts/04-preview-filtered-file.sh">Open the preview command</a></p>
+        <p>I kept records with valid IDs, removed the time portion of <code>Date_received</code> and wrote the result to <code>filtered_complaints.csv</code>. I used <code>head -n 3</code> to check the header and first two records before continuing.</p>
+        <div class="example">
+          <div class="command">
+            <header>
+              <h4 id="command-3-title">Filter the records</h4>
+              <a href="https://github.com/machrizal2022/consumer-complaints-gawk/blob/main/scripts/03-filter-complaints.sh" aria-label="Source for Filter the records">Source</a>
+              <button type="button" class="copy" aria-controls="command-3" aria-live="polite" hidden>Copy</button>
+            </header>
+            <pre id="command-3" aria-labelledby="command-3-title" tabindex="0"><code>gawk 'BEGIN{
+ FPAT="([^,]*)|(\"([^\"]|\"\")*\")"; OFS=","
+}
+NR==1 {print; next}
+{
+  id=$1
+  gsub(/^"|"$/,"",id); gsub(/^[[:space:]]+|[[:space:]]+$/,"",id)
+
+  if (id ~ /^[0-9]{7}$/) {
+    d=$2; gsub(/^"|"$/,"",d)
+    split(d,a," ")
+    $2=a[1]
+    print
+  }
+}' consumer_complaints.csv &gt; filtered_complaints.csv
+</code></pre>
+            <button type="button" class="expand" aria-controls="command-3" aria-expanded="false" hidden>Show full command</button>
+          </div>
+          <div class="answer">
+            <h4>File created</h4>
+            <p><code>filtered_complaints.csv</code></p><p>The header stays in place. I removed the time from <code>Date_received</code> and kept only rows with valid IDs.</p>
+          </div>
+        </div>
+        <div class="example">
+          <div class="command">
+            <header>
+              <h4 id="command-4-title">Preview the first three lines</h4>
+              <a href="https://github.com/machrizal2022/consumer-complaints-gawk/blob/main/scripts/04-preview-filtered-file.sh" aria-label="Source for Preview the first three lines">Source</a>
+              <button type="button" class="copy" aria-controls="command-4" aria-live="polite" hidden>Copy</button>
+            </header>
+            <pre id="command-4" aria-labelledby="command-4-title" tabindex="0"><code>head -n 3 filtered_complaints.csv
+</code></pre>
+            <button type="button" class="expand" aria-controls="command-4" aria-expanded="false" hidden>Show full command</button>
+          </div>
+          <div class="answer">
+            <h4>First two records</h4>
+            <table><thead><tr><th scope="col">Date_received</th><th scope="col">Product</th></tr></thead><tbody><tr><td>09/08/2015</td><td>Credit reporting</td></tr><tr><td>23/12/2019</td><td>Student loan</td></tr></tbody></table><p class="hint" style="margin-top:10px">I’ve shown just the date and product columns from the preview.</p>
+          </div>
+        </div>
       </article></li>
       <li><article class="card">
         <h3>Find the first and last student loan mentions</h3>
-        <p>I searched the filtered narratives for the literal phrase <code>Student loan</code> and sorted the matches by date. The original search used that exact capitalization.</p>
-        <dl class="dates"><div><dt>First mention</dt><dd><time datetime="2015-03-28">28 March 2015</time></dd></div><div><dt>Last mention</dt><dd><time datetime="2019-12-05">5 December 2019</time></dd></div></dl><p class="script"><a href="https://github.com/machrizal2022/consumer-complaints-gawk/blob/main/scripts/05-student-loan-dates.sh">Open the student loan search</a></p>
+        <p>I searched the filtered narratives for the literal phrase <code>Student loan</code> and sorted the matches by date. The capital S matters here. The search skips “student loan” in lowercase.</p>
+        <div class="example">
+          <div class="command">
+            <header>
+              <h4 id="command-5-title">Search the narratives</h4>
+              <a href="https://github.com/machrizal2022/consumer-complaints-gawk/blob/main/scripts/05-student-loan-dates.sh" aria-label="Source for Search the narratives">Source</a>
+              <button type="button" class="copy" aria-controls="command-5" aria-live="polite" hidden>Copy</button>
+            </header>
+            <pre id="command-5" aria-labelledby="command-5-title" tabindex="0"><code>gawk 'BEGIN{
+  FPAT="([^,]*)|(\"([^\"]|\"\")*\")"
+}
+NR&gt;1{
+  date=$2; text=$7
+  if (!match(date,/^[0-9]{2}\/[0-9]{2}\/[0-9]{4}$/)) next
+  if (index(text,"Student loan")){
+    split(date,a,"/")
+    key = a[3] a[2] a[1]
+    print key "\t" date "\t" $0
+  }
+}' filtered_complaints.csv | sort | awk 'NR==1{print "FIRST:\n"$0} {last=$0} END{print "\nLAST:\n"last}'
+</code></pre>
+            <button type="button" class="expand" aria-controls="command-5" aria-expanded="false" hidden>Show full command</button>
+          </div>
+          <div class="answer">
+            <h4>Mentions of “Student loan”</h4>
+            <dl><dt>First mention</dt><dd><time datetime="2015-03-28">28 March 2015</time></dd><dt>Last mention</dt><dd><time datetime="2019-12-05">5 December 2019</time></dd></dl>
+          </div>
+        </div>
       </article></li>
       <li><article class="card">
         <h3>Group product labels and rank the results</h3>
-        <p>I standardised labels before counting so that variants such as credit reporting and credit repair appeared together. The original mapping also grouped bank account labels and <code>NA</code> under checking or savings. The analysis reported <strong>12 product categories</strong>. These were the five most frequent, in order.</p>
-        <ol class="ranks"><li>Credit reporting, credit repair services, or other personal consumer reports</li><li>Debt collection</li><li>Mortgage</li><li>Credit card</li><li>Checking or savings</li></ol><p class="script"><a href="https://github.com/machrizal2022/consumer-complaints-gawk/blob/main/scripts/06-product-categories.sh">Open the category count</a> · <a href="https://github.com/machrizal2022/consumer-complaints-gawk/blob/main/scripts/07-top-five-products.sh">Open the ranking command</a></p>
+        <p>I standardised labels before counting so that variants such as credit reporting and credit repair appeared together. The original mapping also grouped bank account labels and <code>NA</code> under checking or savings. I first listed the distinct labels, then counted the complaints under each one and sorted the totals from largest to smallest.</p>
+        <div class="example">
+          <div class="command">
+            <header>
+              <h4 id="command-6-title">Count distinct products</h4>
+              <a href="https://github.com/machrizal2022/consumer-complaints-gawk/blob/main/scripts/06-product-categories.sh" aria-label="Source for Count distinct products">Source</a>
+              <button type="button" class="copy" aria-controls="command-6" aria-live="polite" hidden>Copy</button>
+            </header>
+            <pre id="command-6" aria-labelledby="command-6-title" tabindex="0"><code>gawk 'BEGIN{
+  FPAT="([^,]*)|(\"([^\"]|\"\")*\")"
+}
+NR&gt;1{
+  product = $3
+  gsub(/^"|"$/, "", product)
+  gsub(/^[[:space:]]+|[[:space:]]+$/, "", product)
+  pl = tolower(product)
+  if (pl ~ /bank account or service/ || pl == "checking or savings account" ||
+toupper(product)=="NA") {
+    product="Checking or savings"
+  } else if (pl ~ /consumer loan/) {
+    product="Personal loan"
+  } else if (pl ~ /credit card or prepaid card/) {
+    product="Credit card"
+  } else if (pl ~ /credit reporting|credit repair/) {
+    product="Credit reporting, credit repair services, or other personal consumer reports"
+  } else if (pl ~ /debt collection/) {
+    product="Debt collection"
+  } else if (pl ~ /money transfer|money transfers|virtual currency/) {
+    product="Money transfer, virtual currency, or money service"
+  } else if (pl ~ /payday loan|title loan|personal loan/) {
+    product="Payday loan"
+  } else if (pl ~ /other financial service/) {
+    product="Deposit advance"
+  }
+  print product
+}' filtered_complaints.csv | sort | uniq | tee /dev/tty | awk 'END{print "unique value product column:", NR}'
+</code></pre>
+            <button type="button" class="expand" aria-controls="command-6" aria-expanded="false" hidden>Show full command</button>
+          </div>
+          <div class="answer">
+            <h4>Product categories</h4>
+            <p><strong>12</strong> distinct labels after grouping</p><ul><li>Checking or savings</li><li>Credit card</li><li>Credit reporting, credit repair services, or other personal consumer reports</li><li>Debt collection</li><li>Deposit advance</li><li>Money transfer, virtual currency, or money service</li><li>Mortgage</li><li>Payday loan</li><li>Personal loan</li><li>Prepaid card</li><li>Student loan</li><li>Vehicle loan or lease</li></ul>
+          </div>
+        </div>
+        <div class="example">
+          <div class="command">
+            <header>
+              <h4 id="command-7-title">Rank products by frequency</h4>
+              <a href="https://github.com/machrizal2022/consumer-complaints-gawk/blob/main/scripts/07-top-five-products.sh" aria-label="Source for Rank products by frequency">Source</a>
+              <button type="button" class="copy" aria-controls="command-7" aria-live="polite" hidden>Copy</button>
+            </header>
+            <pre id="command-7" aria-labelledby="command-7-title" tabindex="0"><code>gawk 'BEGIN{
+  FPAT="([^,]*)|(\"([^\"]|\"\")*\")"
+}
+NR&gt;1{
+  product=$3
+  gsub(/^"|"$/,"",product)
+  gsub(/^[[:space:]]+|[[:space:]]+$/,"",product)
+  if (product=="") next
+
+ pl = tolower(product)
+
+ if (pl ~ /bank account or service/ || pl == "checking or savings account" ||
+toupper(product)=="NA") {
+   product="Checking or savings"
+ } else if (pl ~ /consumer loan/) {
+   product="Personal loan"
+ } else if (pl ~ /credit card or prepaid card/) {
+   product="Credit card"
+ } else if (pl ~ /credit reporting|credit repair/) {
+   product="Credit reporting, credit repair services, or other personal consumer reports"
+ } else if (pl ~ /debt collection/) {
+   product="Debt collection"
+ } else if (pl ~ /money transfer|money transfers|virtual currency/) {
+   product="Money transfer, virtual currency, or money service"
+ } else if (pl ~ /payday loan|title loan|personal loan/) {
+   product="Payday loan"
+ } else if (pl ~ /other financial service/) {
+   product="Deposit advance"
+ }
+
+  cnt[product]++
+}
+END{
+  for (k in cnt) print cnt[k], k
+}' filtered_complaints.csv | sort -nr | head -5
+</code></pre>
+            <button type="button" class="expand" aria-controls="command-7" aria-expanded="false" hidden>Show full command</button>
+          </div>
+          <div class="answer">
+            <h4>Five most frequent products</h4>
+            <table><thead><tr><th scope="col">Product</th><th scope="col">Complaints</th></tr></thead><tbody><tr><td>Credit reporting, credit repair services, or other personal consumer reports</td><td>427,385</td></tr><tr><td>Debt collection</td><td>237,902</td></tr><tr><td>Mortgage</td><td>175,318</td></tr><tr><td>Credit card</td><td>115,424</td></tr><tr><td>Checking or savings</td><td>106,298</td></tr></tbody></table>
+          </div>
+        </div>
       </article></li>
     </ol>
   </section>
@@ -83,12 +326,117 @@ Long wait mentions        128,676</pre>
       <li><article class="card">
         <h3>Look for possible credit card fraud</h3>
         <p>I looked for card context in the product or narrative and fraud terms such as “unauthorized”, “stolen” and “unknown transaction”. The search ignored capitalization and excluded credit reporting language and explicit phrases such as “no fraud”.</p>
-        <p class="result">14,614 complaints matched the rule.</p><p class="script"><a href="https://github.com/machrizal2022/consumer-complaints-gawk/blob/main/scripts/08-credit-card-fraud.sh">Open the card fraud search</a></p>
+        <div class="example">
+          <div class="command">
+            <header>
+              <h4 id="command-8-title">Search for card fraud</h4>
+              <a href="https://github.com/machrizal2022/consumer-complaints-gawk/blob/main/scripts/08-credit-card-fraud.sh" aria-label="Source for Search for card fraud">Source</a>
+              <button type="button" class="copy" aria-controls="command-8" aria-live="polite" hidden>Copy</button>
+            </header>
+            <pre id="command-8" aria-labelledby="command-8-title" tabindex="0"><code>gawk 'BEGIN{FPAT="([^,]*)|(\"([^\"]|\"\")*\")"}
+NR&gt;1{
+ gsub(/^"|"$/,"",$3); gsub(/^"|"$/,"",$7)
+ p=tolower($3); n=tolower($7)
+
+    cc = (p~/credit.*card/ || n~/credit.card|creditcard|cc\b|(visa|master|amex|discover).card/)
+
+ fraud = n~/(fraud|unauthori[sz]ed|stolen|scam|fake|bogus|deceit|identity.theft|account.compromise|account.hacked|never.made|did.not.make|unrecogni[sz]ed|suspicious.charge|unknown.transaction|never.authorized|without.permission|not.my.purchase)/
+
+    exclude = n~/(credit.report|credit.score|credit.bureau|no.fraud|not.fraud|dispute.resolution)/
+
+    if(cc &amp;&amp; fraud &amp;&amp; !exclude) c++
+}
+END{print c+0}' filtered_complaints.csv
+</code></pre>
+            <button type="button" class="expand" aria-controls="command-8" aria-expanded="false" hidden>Show full command</button>
+          </div>
+          <div class="answer">
+            <h4>Possible card fraud</h4>
+            <p><strong>14,614</strong> complaints matched the card and fraud terms after exclusions.</p>
+          </div>
+        </div>
       </article></li>
       <li><article class="card">
         <h3>Identify long waits</h3>
         <p>I looked for explicit durations, time on hold, delayed responses and phrases such as “still waiting” or “longer than expected”. I excluded unrelated uses, including slow internet and payment due dates. Each complaint counted once even if several patterns matched.</p>
-        <p class="result">128,676 complaints matched the wait rules.</p><p class="script"><a href="https://github.com/machrizal2022/consumer-complaints-gawk/blob/main/scripts/09-long-waits.sh">Open the wait search</a></p>
+        <div class="example">
+          <div class="command">
+            <header>
+              <h4 id="command-9-title">Search for long waits</h4>
+              <a href="https://github.com/machrizal2022/consumer-complaints-gawk/blob/main/scripts/09-long-waits.sh" aria-label="Source for Search for long waits">Source</a>
+              <button type="button" class="copy" aria-controls="command-9" aria-live="polite" hidden>Copy</button>
+            </header>
+            <pre id="command-9" aria-labelledby="command-9-title" tabindex="0"><code>gawk 'BEGIN{
+ FPAT="([^,]*)|(\"([^\"]|\"\")*\")"
+ IGNORECASE=1
+
+ B="(^|[^[:alnum:]_])"
+ E="([^[:alnum:]_]|$)"
+
+TIME_UNIT="(second|sec|seconds|minute|min|minutes|hour|hr|hrs|hours|day|days|week|weeks|month|months|year|years)"
+  NUM="([0-9]+(\\.[0-9]+)?)"
+  TIME_RE=NUM "[[:space:]]*" TIME_UNIT
+  ALT_TIME="(over|past|since|within|after|beyond)[[:space:]]+[0-9]+[[:space:]]+(week|month|year)"
+}
+FNR==1{ next }
+{
+  t=$7
+  gsub(/^"|"$/,"",t); gsub(/^[[:space:]]+|[[:space:]]+$/,"",t)
+  tl=tolower(t)
+  if (match(tl, B "(waitlist|await|weight)" E)) next
+  if (match(tl, "(time[- ]?frame|life[- ]?time|real[- ]?time|part[- ]?time|full[- ]?time)")) next
+  if (match(tl,
+"(internet.*slow|connection.*slow|wifi.*slow|network.*slow|download.*slow|upload.*slow)"))
+next
+  if (match(tl, "(payment.*due|bill.*due|due.*date|overdue.*payment|mortgage.*due)")) next
+  pair1 = (tl ~ /(wait|waiting|waited|hold(ing)?|held|delay(ed)?|queue(d)?|stuck|stalled).*(long|time|hour|hr|minute|min|day|week|month|year|forever|ages|extended|excessive|unreasonable|prolonged)/)
+  pair2 = (tl ~ /(long|time|year|forever|ages|extended|excessive|unreasonable|prolonged).*(wait|waiting|waited|hold(ing)?|held|delay(ed)?|queue(d)?|stuck|stalled)/)
+  took = (tl ~ /took.*(long|forever|too long)/)
+  phrase = (tl ~ /(been waiting|still waiting|kept waiting|made.*wait|had to wait)/)
+  slow = (tl ~ /(slow.*process|slow.*service|slow.*response|ridiculously.*slow)/)
+  hold4 = (tl ~ /(on hold.*for|hold.*for *[0-9]+|transfer.*transfer|endless.*loop)/)
+  tout = (tl ~ /(timeout|time.*out|timed.*out|expired.*wait)/)
+  norep = (tl ~ /(no[[:space:]]*response|unresponsive|no[[:space:]]*reply|no[[:space:]]*call[[:space:]]*back|callback)/)
+  near_d1 = match(tl, TIME_RE ".*(wait|waiting|hold|response)")
+  near_d2 = match(tl, "(wait|waiting|hold|response).*" TIME_RE)
+ near_d = (near_d1 || near_d2)
+
+ emotion = (tl ~ /(frustrated|annoyed|upset|angry).*(wait|waiting|delay|hold|response|customer.*service|support)/) ||
+        (tl ~ /(wait|waiting|delay|hold|response|customer.*service|support).*(frustrated|annoyed|upset|angry)/)
+
+ still_patterns = (tl ~ /(still.*processing|still.*reviewing|still.*pending|still.*waiting|yet.*to.*(receive|hear|get.*back))/)
+
+ process = (tl ~ /(approval.*delay|processing.*slow|review.*taking.*(long|time)|application.*(pending|delay)|status.*(pending|stuck))/)
+
+ cs_slow = (tl ~ /(customer.*(service|support).*(slow|terrible|poor|unresponsive)|support.*(slow|unresponsive|terrible)|help.*desk.*(slow|unresponsive))/)
+
+ never_patterns = (tl ~ /(never.*(heard.*back|received.*response|got.*call.*back|respond|reply|contact|follow))/)
+
+ comparative = (tl ~ /(longer.*than.*(expected|promised|usual)|more.*time.*than.*(expected|promised)|should.*(not.*take.*this.*long|have.*been.*faster)|expected.*(quicker|faster).*(response|service))/)
+
+ specific_time = (tl ~ /(several|multiple|many).*(hour|day|week|month).*(wait|delay|hold|processing|review)/) ||
+          (tl ~ /(wait|delay|hold|processing|review).*(several|multiple|many).*(hour|day|week|month)/)
+
+ alt_dur = match(tl, ALT_TIME) &amp;&amp; (tl ~ /(wait|waiting|response|process|review|approval|contact|service)/)
+
+ informal_time = (tl ~ /(forever|eternity|ages).*(wait|response|service|process)/) ||
+         (tl ~ /(wait|response|service|process).*(forever|eternity|ages)/)
+
+ delayed_resp = (tl ~ /(follow.*up.*(delay|never|still.*wait)|callback.*(delay|never.*receiv|still.*wait)|promised.*(call|email|contact).*(never|still.*wait))/)
+
+ if (pair1 || pair2 || took || phrase || slow || near_d || hold4 || tout || norep ||
+    emotion || still_patterns || process || cs_slow || never_patterns ||
+    comparative || specific_time || alt_dur || informal_time || delayed_resp) c++
+}
+END{ print c+0 }' filtered_complaints.csv
+</code></pre>
+            <button type="button" class="expand" aria-controls="command-9" aria-expanded="false" hidden>Show full command</button>
+          </div>
+          <div class="answer">
+            <h4>Long wait mentions</h4>
+            <p><strong>128,676</strong> complaints matched at least one of the wait patterns.</p>
+          </div>
+        </div>
       </article></li>
     </ol>
     <p class="hint section-split">These counts describe matches in complaint text. The wait search also catches phrases without a numerical duration, so its count cannot be used to calculate an average wait.</p>
@@ -127,5 +475,42 @@ bash scripts/09-long-waits.sh</code></pre>
   </section>
 </main>
 <footer class="footer"><div class="wrap"><span>Machrizal Perdana Putra</span><a href="https://github.com/machrizal2022/consumer-complaints-gawk">Project on GitHub</a></div></footer>
+<script>
+  for (const box of document.querySelectorAll('.command')) {
+    const pre = box.querySelector('pre')
+    const copy = box.querySelector('.copy')
+    const expand = box.querySelector('.expand')
+    let reset
+    copy.hidden = false
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.textContent)
+        copy.textContent = 'Copied'
+      } catch {
+        const range = document.createRange()
+        range.selectNodeContents(pre.querySelector('code'))
+        const selection = window.getSelection()
+        selection.removeAllRanges()
+        selection.addRange(range)
+        copy.textContent = 'Selected for copying'
+      }
+      clearTimeout(reset)
+      reset = setTimeout(() => { copy.textContent = 'Copy' }, 2400)
+    })
+    expand.addEventListener('click', () => {
+      const full = pre.classList.toggle('full')
+      expand.setAttribute('aria-expanded', String(full))
+      expand.textContent = full ? 'Show less' : 'Show full command'
+      if (!full && expand.getBoundingClientRect().top < 0) {
+        box.scrollIntoView({ block: 'center' })
+      }
+    })
+    const checkSize = () => {
+      if (!pre.classList.contains('full')) expand.hidden = pre.scrollHeight <= pre.clientHeight + 1
+    }
+    checkSize()
+    if ('ResizeObserver' in window) new ResizeObserver(checkSize).observe(pre)
+  }
+</script>
 </body>
 </html>
