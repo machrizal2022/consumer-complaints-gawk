@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A GNU awk project that validates consumer complaint records and uses regular expressions to flag narratives for review.">
+  <meta name="author" content="Machrizal Perdana Putra">
+  <title>Consumer Complaint Analysis with GNU awk</title>
+  <style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f6f7f2;color:#1d2d30;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:#0b6555;text-underline-offset:3px}a:focus-visible{outline:2px solid #137d64;outline-offset:4px}h1,h2,h3,p{margin-top:0}.wrap{width:min(1120px,calc(100% - 64px));margin:auto}.hero{background:#142d36;color:#f7faf9;border-bottom:5px solid #7eb9a7}.hero .wrap{padding:58px 0 52px;display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(26px,5vw,80px);align-items:center}.byline{font-size:.92rem;color:#bed9d4;margin:0 0 18px;font-weight:650}.hero h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.04em;line-height:1.05}.hero h1{font-size:clamp(2.7rem,5.8vw,4.9rem);margin-bottom:17px;max-width:15ch}.hero .lead{color:#daebe8;font-size:1.12rem;max-width:46ch;margin:0}.terminal{background:#0e2028;border:1px solid #43615f;border-radius:11px;color:#d9f3e7;overflow:hidden;box-shadow:0 18px 35px #0a191e66}.terminal header{padding:10px 15px;background:#203b45;color:#e2eeeb;font-weight:650;font-size:.81rem}.terminal pre{margin:0;padding:18px 15px;line-height:1.7;font-size:clamp(.75rem,1.3vw,.93rem);white-space:pre-wrap;overflow-wrap:anywhere}.nav{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #d8e4de}.nav .wrap{display:flex;gap:6px 30px;flex-wrap:wrap;padding:9px 0}.nav a{font-size:.94rem;font-weight:680;text-decoration:none;padding:3px 0}.nav a:hover{text-decoration:underline}section{padding:39px 0;border-bottom:1px solid #d7e1db;scroll-margin-top:70px}.section-head{max-width:73ch;margin-bottom:21px}.section-head p{color:#405654;margin:0}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}h2{font-size:clamp(2rem,4.5vw,3rem);color:#142d36;margin:0 0 10px}h3{font-size:1.18rem;line-height:1.35;margin-bottom:6px}.card{margin:0;background:#fff;border:1px solid #dce5df;border-radius:10px;padding:18px 20px;min-width:0}.card p:last-child{margin-bottom:0}.card .hint,.hint{font-size:.88rem;color:#475e5c}.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}.flow li{border-top:3px solid #86ac9b;background:#fff;padding:14px 14px 13px;border-radius:5px}.flow h3{font-size:1rem}.flow p{font-size:.92rem;margin:0;color:#405654}.quality{height:15px;display:flex;background:#e8eeeb;border-radius:8px;overflow:hidden;margin:14px 0}.quality .valid{background:#0d725c}.quality .invalid{background:#c58b3b}.quality-labels{display:flex;flex-wrap:wrap;gap:6px 21px;font-size:.92rem}.quality-labels span{display:inline-flex;align-items:center;gap:7px}.quality-labels i{display:inline-block;width:10px;height:10px;border-radius:2px}.bar-list{list-style:none;margin:14px 0 0;padding:0}.bar-list li{display:grid;grid-template-columns:minmax(110px,1.65fr) minmax(65px,1fr) 4ch;align-items:center;gap:8px;margin-bottom:10px;font-size:.9rem}.bar-list .track{height:10px;background:#e6eeea;border-radius:6px;overflow:hidden}.bar-list .fill{height:100%;display:block;background:#137660;border-radius:6px}.bar-list strong{text-align:right;font-variant-numeric:tabular-nums}.panel-table{overflow:auto}.panel-table table{width:100%;border-collapse:collapse;margin:12px 0 5px}.panel-table th,.panel-table td{border-bottom:1px solid #e1ebe5;text-align:left;padding:8px 3px;font-size:.92rem}.panel-table th:last-child,.panel-table td:last-child{text-align:right;font-variant-numeric:tabular-nums}.panel-table tbody tr:last-child td{border:0}.copy-cmd{background:#152f38;border-radius:8px;padding:13px 15px;color:#f1fbf8;overflow:auto;margin:10px 0 13px;font-size:.87rem}.run-group{display:grid;grid-template-columns:1fr;gap:15px}.readout{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:15px 0 0;font-variant-numeric:tabular-nums}.readout dt{font-size:.84rem;color:#475e5c}.readout dd{margin:0;font-size:1.9rem;line-height:1.2;font-weight:650;color:#143c36}.source-link{margin:12px 0 0}.footer{padding:23px 0 33px;color:#4b5d5a;font-size:.92rem}.footer .wrap{display:flex;gap:9px 25px;flex-wrap:wrap}code{font-family:"Cascadia Mono",Consolas,monospace}.section-split{margin:16px 0 0}
+@media(max-width:850px){.hero .wrap{grid-template-columns:1fr;gap:26px}.terminal{max-width:520px}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.wrap{width:calc(100% - 30px)}.hero .wrap{padding:33px 0}.hero .lead{font-size:1rem}.row{grid-template-columns:1fr}.nav .wrap{gap:5px 16px}section{padding:27px 0;scroll-margin-top:90px}.card{padding:14px 15px}.flow{gap:8px}.flow li{padding:9px}.bar-list li{grid-template-columns:minmax(100px,1.3fr) minmax(52px,1fr) 4ch}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.nav{display:none}.wrap{width:100%}.hero .wrap{padding:15px 0}.card,.terminal,.flow li{break-inside:avoid}}
+  </style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="byline">Machrizal Perdana Putra · GNU awk and regular expressions</p>
+      <h1>Reading a complaint export at the command line</h1>
+      <p class="lead">I built a script to find data quality problems and see which complaint narratives were worth a closer look. It reads the file once and produces a summary without printing individual complaints.</p>
+    </div>
+    <div class="terminal">
+      <header>Audit of the first 20,000 records</header>
+      <pre>Records read       20,000
+Valid IDs          15,738
+Invalid IDs         4,262
+Narratives          6,335</pre>
+    </div>
+  </div>
+</header>
+<nav class="nav" aria-label="Report sections"><div class="wrap">
+  <a href="#workflow">Workflow</a><a href="#results">Results</a><a href="#rules">Text rules</a><a href="#run">Run the project</a>
+</div></nav>
+<main class="wrap">
+  <section id="workflow">
+    <div class="section-head">
+      <h2>From CSV to a review summary</h2>
+      <p>The report answers three practical questions. Which records can I use, what products do they cover, and what themes could be worth reviewing?</p>
+    </div>
+    <ol class="flow">
+      <li><h3>Read the fields</h3><p>Find columns by name. Use GNU awk’s CSV parser for quoted fields and line breaks. Use the legacy parser for this particular export.</p></li>
+      <li><h3>Check IDs and dates</h3><p>Count seven digit IDs, flag invalid dates and skip records whose field count differs from the header.</p></li>
+      <li><h3>Group products</h3><p>Combine label variants and give blank products their own group. Rank groups using records with valid IDs.</p></li>
+      <li><h3>Scan the narratives</h3><p>Match student loan terms, possible card fraud and waits with a stated duration. Report counts and date ranges.</p></li>
+    </ol>
+  </section>
+  <section id="results">
+    <div class="section-head">
+      <h2>What the sample showed</h2>
+      <p>I ran the report on the first 20,000 records in file order. The figures describe this slice of the file.</p>
+    </div>
+    <div class="row">
+      <article class="card">
+        <h3>Record quality</h3>
+        <p class="hint">Exactly seven digits after trimming the ID.</p>
+        <div class="quality" role="img" aria-label="78.69 percent valid IDs and 21.31 percent invalid IDs"><span class="valid" style="width:78.69%"></span><span class="invalid" style="width:21.31%"></span></div>
+        <div class="quality-labels">
+          <span><i style="background:#0d725c"></i>15,738 valid IDs</span><span><i style="background:#c58b3b"></i>4,262 invalid IDs</span>
+        </div>
+        <p class="section-split">0 records had an unexpected field count. Among records with valid IDs, 0 had a missing or invalid date.</p>
+        <p class="hint">Recorded dates run from 1 December 2011 to 24 December 2019 among rows with a nonempty ID other than NA.</p>
+      </article>
+      <article class="card">
+        <h3>Most common products</h3>
+        <p class="hint">Five of 12 product groups among records with valid IDs.</p>
+        <ol class="bar-list"><li><span>Credit reporting</span><span class="track" aria-hidden="true"><span class="fill" style="width:100.00%"></span></span><strong>5,391</strong></li>
+<li><span>Debt collection</span><span class="track" aria-hidden="true"><span class="fill" style="width:61.83%"></span></span><strong>3,333</strong></li>
+<li><span>Mortgage</span><span class="track" aria-hidden="true"><span class="fill" style="width:42.90%"></span></span><strong>2,313</strong></li>
+<li><span>Credit card</span><span class="track" aria-hidden="true"><span class="fill" style="width:30.16%"></span></span><strong>1,626</strong></li>
+<li><span>Checking or savings</span><span class="track" aria-hidden="true"><span class="fill" style="width:28.42%"></span></span><strong>1,532</strong></li></ol>
+      </article>
+    </div>
+    <div class="row section-split">
+      <article class="card">
+        <h3>Patterns that stood out</h3>
+        <p>Of the 15,738 records with valid IDs, 6,335 had a narrative. The script found <strong>249</strong> student loan mentions, <strong>261</strong> possible card fraud mentions and <strong>172</strong> waits with a stated duration. A record can match more than one rule.</p>
+        <p class="hint">The first and last dated matches for student loans fell on 10 April 2015 and 19 December 2019.</p>
+      </article>
+      <article class="card panel-table">
+        <h3>How people described their wait</h3>
+        <p class="hint">Each matching narrative contributes one time unit.</p>
+        <table><thead><tr><th scope="col">Unit</th><th scope="col">Mentions</th></tr></thead><tbody><tr><td>Days</td><td>58</td></tr>
+<tr><td>Minutes</td><td>36</td></tr>
+<tr><td>Hours</td><td>26</td></tr>
+<tr><td>Weeks</td><td>26</td></tr>
+<tr><td>Months</td><td>13</td></tr>
+<tr><td>Years</td><td>12</td></tr>
+<tr><td>Seconds</td><td>1</td></tr></tbody></table>
+      </article>
+    </div>
+  </section>
+  <section id="rules">
+    <div class="section-head">
+      <h2>What the regular expressions look for</h2>
+      <p>These rules help prioritize what to read. They pick up wording in the narrative and do not establish whether fraud occurred or measure actual service times.</p>
+    </div>
+    <div class="row">
+      <article class="card"><h3>Possible card fraud</h3><p>Look for card context alongside wording such as “unauthorized” or “stolen”. Skip explicit phrases like “no fraud”. A narrative can still contain an ambiguous match.</p></article>
+      <article class="card"><h3>Waits with a time period</h3><p>Look for a wait, hold or delay near a duration such as “three hours”. Keep the time unit for comparison. The report counts mentions by unit without averaging the reported durations.</p></article>
+    </div>
+  </section>
+  <section id="run">
+    <div class="section-head">
+      <h2>Run the project</h2>
+      <p>Use GNU awk 5.3 or newer. The included synthetic CSV covers quoted commas, escaped quotes, a multiline narrative and invalid values.</p>
+    </div>
+    <div class="run-group">
+      <article class="card">
+        <h3>Start with the included sample</h3>
+        <pre class="copy-cmd"><code>gawk --csv -f src/complaints.awk samples/complaints.csv
+bash tests/check.sh</code></pre>
+        <p class="source-link"><a href="https://github.com/machrizal2022/consumer-complaints-gawk">Open the repository and test files</a></p>
+      </article>
+      <article class="card">
+        <h3>Reproduce the 20,000 record audit</h3>
+        <p>Save the example export as <code>complaints.csv</code> in the repository folder. This export uses one physical line per record. The command reads the header and the first 20,000 records.</p>
+        <pre class="copy-cmd"><code>head -n 20001 complaints.csv | LC_ALL=C gawk -v input_format=legacy -f src/complaints.awk</code></pre>
+        <p class="source-link"><a href="https://drive.google.com/file/d/17tvZ9bWTiLRbiMbVJiGs1rysMLs3rEVD/view?usp=drive_link">Example dataset on Google Drive</a> · Drive may require access. The synthetic sample runs without a download.</p>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap">
+  <span>Machrizal Perdana Putra</span><a href="https://github.com/machrizal2022/consumer-complaints-gawk">Project on GitHub</a>
+</div></footer>
+</body>
+</html>

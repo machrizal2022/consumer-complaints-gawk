@@ -1,5 +1,7 @@
 # Consumer Complaint Analysis with GNU awk
 
+[Read the HTML report](https://machrizal2022.github.io/consumer-complaints-gawk/)
+
 I built a command line project to turn a large complaint export into a short quality and triage report. The script checks identifiers and dates, groups related products, and uses regular expressions to flag narratives for review. It reads the file once and outputs aggregate counts without printing individual complaint text.
 
 ## Try it with the included sample
